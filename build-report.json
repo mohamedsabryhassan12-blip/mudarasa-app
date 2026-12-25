@@ -1,0 +1,286 @@
+{
+  "built_at": "2026-12-25T09:48:30.725Z",
+  "source": "/workspace/integ/app",
+  "out": "/workspace/integ/dist-flat",
+  "version": "c706911525a7",
+  "html_bytes": 399939,
+  "inline_script_bytes": 342480,
+  "inline_style_bytes": 36448,
+  "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net 'sha256-QGq6ClYGg1/zbdLac32WqeCLb9JfZfWoOpSfCtVfxQM='; style-src 'self' 'sha256-S7m0LOmr8l7//gHmLhg94oqzxDp5KR7AOB5JaDySEIo=' 'sha256-dB6rU8g5yPE8HlVfJmeO5SS8unCaJ669TSAdx2Dcgbk='; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com; worker-src 'self' blob: https://cdn.jsdelivr.net; child-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'",
+  "flat": true,
+  "flat_names": [
+    [
+      "index.html",
+      "index.html"
+    ],
+    [
+      "sw.js",
+      "sw.js"
+    ],
+    [
+      "manifest.webmanifest",
+      "manifest.webmanifest"
+    ],
+    [
+      "assets/boot.js",
+      "boot.js"
+    ],
+    [
+      "vendor/pdf.min.js",
+      "vendor-pdf.min.js"
+    ],
+    [
+      "vendor/pdf.worker.min.js",
+      "vendor-pdf.worker.min.js"
+    ],
+    [
+      "vendor/mammoth.browser.min.js",
+      "vendor-mammoth.browser.min.js"
+    ],
+    [
+      "vendor/jszip.min.js",
+      "vendor-jszip.min.js"
+    ],
+    [
+      "vendor/NotoSansArabic-Regular.ttf",
+      "vendor-NotoSansArabic-Regular.ttf"
+    ],
+    [
+      "vendor/bidi.min.js",
+      "vendor-bidi.min.js"
+    ],
+    [
+      "vendor/fontkit.umd.min.js",
+      "vendor-fontkit.umd.min.js"
+    ],
+    [
+      "vendor/jscanify.js",
+      "vendor-jscanify.js"
+    ],
+    [
+      "assets/camera.js",
+      "camera.js"
+    ],
+    [
+      "assets/local.js",
+      "local.js"
+    ],
+    [
+      "assets/ocr.js",
+      "ocr.js"
+    ],
+    [
+      "icons/icon-192.png",
+      "icon-192.png"
+    ],
+    [
+      "icons/icon-512.png",
+      "icon-512.png"
+    ],
+    [
+      "icons/apple-touch-icon.png",
+      "apple-touch-icon.png"
+    ],
+    [
+      "fonts/J7acnpd8CGxBHp2VkaY6zp5yGw.woff2",
+      "font-amiri-arabic-700.woff2"
+    ],
+    [
+      "fonts/J7acnpd8CGxBHp2VkaY_zp4.woff2",
+      "font-amiri-latin-700.woff2"
+    ],
+    [
+      "fonts/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys43PWrfQ.woff2",
+      "font-plex-arabic-400.woff2"
+    ],
+    [
+      "fonts/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys93PU.woff2",
+      "font-plex-latin-400.woff2"
+    ],
+    [
+      "fonts/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPO_-CRXMR5Kw.woff2",
+      "font-plex-arabic-500.woff2"
+    ],
+    [
+      "fonts/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPO_-CUXMQ.woff2",
+      "font-plex-latin-500.woff2"
+    ],
+    [
+      "fonts/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPi-OCRXMR5Kw.woff2",
+      "font-plex-arabic-600.woff2"
+    ],
+    [
+      "fonts/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPi-OCUXMQ.woff2",
+      "font-plex-latin-600.woff2"
+    ],
+    [
+      "fonts/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCRXMR5Kw.woff2",
+      "font-plex-arabic-700.woff2"
+    ],
+    [
+      "fonts/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCUXMQ.woff2",
+      "font-plex-latin-700.woff2"
+    ],
+    [
+      "vendor/tesseract/",
+      "vendor-tesseract-"
+    ]
+  ],
+  "precache": [
+    "./",
+    "manifest.webmanifest",
+    "boot.js",
+    "icon-192.png",
+    "icon-512.png",
+    "camera.js",
+    "local.js",
+    "ocr.js"
+  ],
+  "ocr_assets": "tesseract core/lang are loaded from cdn.jsdelivr.net at first OCR use (needs network once; the language model is then kept in IndexedDB). Not shipped, not precached.",
+  "modules_inlined": [
+    "i18n",
+    "text",
+    "bidi",
+    "extract",
+    "providers",
+    "generate",
+    "mindmap",
+    "render",
+    "export",
+    "storage",
+    "app"
+  ],
+  "dynamic_imports": [
+    {
+      "module": "ocr",
+      "exists": true
+    },
+    {
+      "module": "ocr",
+      "exists": true
+    },
+    {
+      "module": "camera",
+      "exists": true
+    }
+  ],
+  "deferred_precache": [
+    "./vendor/NotoSansArabic-Regular.ttf",
+    "./vendor/bidi.min.js",
+    "./vendor/fontkit.umd.min.js"
+  ],
+  "files": [
+    {
+      "path": "apple-touch-icon.png",
+      "bytes": 766
+    },
+    {
+      "path": "boot.js",
+      "bytes": 6414
+    },
+    {
+      "path": "camera.js",
+      "bytes": 20136
+    },
+    {
+      "path": "font-amiri-arabic-700.woff2",
+      "bytes": 99968
+    },
+    {
+      "path": "font-amiri-latin-700.woff2",
+      "bytes": 20300
+    },
+    {
+      "path": "font-plex-arabic-400.woff2",
+      "bytes": 42848
+    },
+    {
+      "path": "font-plex-arabic-500.woff2",
+      "bytes": 45296
+    },
+    {
+      "path": "font-plex-arabic-600.woff2",
+      "bytes": 45688
+    },
+    {
+      "path": "font-plex-arabic-700.woff2",
+      "bytes": 44280
+    },
+    {
+      "path": "font-plex-latin-400.woff2",
+      "bytes": 19164
+    },
+    {
+      "path": "font-plex-latin-500.woff2",
+      "bytes": 20088
+    },
+    {
+      "path": "font-plex-latin-600.woff2",
+      "bytes": 20500
+    },
+    {
+      "path": "font-plex-latin-700.woff2",
+      "bytes": 19504
+    },
+    {
+      "path": "icon-192.png",
+      "bytes": 839
+    },
+    {
+      "path": "icon-512.png",
+      "bytes": 2487
+    },
+    {
+      "path": "index.html",
+      "bytes": 399939
+    },
+    {
+      "path": "local.js",
+      "bytes": 4466
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 819
+    },
+    {
+      "path": "ocr.js",
+      "bytes": 30445
+    },
+    {
+      "path": "sw.js",
+      "bytes": 4777
+    },
+    {
+      "path": "vendor-NotoSansArabic-Regular.ttf",
+      "bytes": 234892
+    },
+    {
+      "path": "vendor-bidi.min.js",
+      "bytes": 12148
+    },
+    {
+      "path": "vendor-fontkit.umd.min.js",
+      "bytes": 758440
+    },
+    {
+      "path": "vendor-jscanify.js",
+      "bytes": 7585
+    },
+    {
+      "path": "vendor-jszip.min.js",
+      "bytes": 97630
+    },
+    {
+      "path": "vendor-mammoth.browser.min.js",
+      "bytes": 642194
+    },
+    {
+      "path": "vendor-pdf.min.js",
+      "bytes": 320004
+    },
+    {
+      "path": "vendor-pdf.worker.min.js",
+      "bytes": 1087212
+    }
+  ]
+}
