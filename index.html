@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F6F2EA">
 <!-- Content-Security-Policy: no inline script can run unless the build put it there and
      hashed it. connect-src is limited to the provider endpoints the app can call. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net 'sha256-hwJcg237+UPvgmQxNi9oh5xUBRFgJfN0gJ01/bxw8Ns='; style-src 'self' 'sha256-S7m0LOmr8l7//gHmLhg94oqzxDp5KR7AOB5JaDySEIo=' 'sha256-dB6rU8g5yPE8HlVfJmeO5SS8unCaJ669TSAdx2Dcgbk='; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com; worker-src 'self' blob: https://cdn.jsdelivr.net; child-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net 'sha256-+4zCVlAzZfY3Qtt7Dy+jODNM0ZGVpH0CXKYU6sEtZqk='; style-src 'self' 'sha256-S7m0LOmr8l7//gHmLhg94oqzxDp5KR7AOB5JaDySEIo=' 'sha256-dB6rU8g5yPE8HlVfJmeO5SS8unCaJ669TSAdx2Dcgbk='; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com; worker-src 'self' blob: https://cdn.jsdelivr.net; child-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
@@ -755,6 +755,11 @@ html.app-booting[data-boot-lang="en"] .site-footer{visibility:hidden}
             <span data-i18n="extracted.preview">معاينة النص المستخرج وتعديله</span>
             <svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg>
           </button>
+          <button class="preview-toggle" id="ocrBtn" hidden>
+            <svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>
+            <span id="ocrBtnLabel">النص طالع بحروف مقلوبة؟ اقرأه صور</span>
+          </button>
+          <p class="hint" id="ocrNote" hidden></p>
           <div class="preview-wrap" id="previewWrap" hidden>
             <p class="hint" data-i18n="extracted.previewHint">راجع النص هنا قبل المعالجة — يمكنك تصحيحه أو حذف أي جزء.</p>
             <textarea id="previewArea" class="field textarea" rows="9"></textarea>
@@ -3170,6 +3175,44 @@ async function extractFile(file, { onStatus, lang } = {}) {
   };
 }
 
+// Read a whole file again as images. This is the manual route for a text layer
+// that is readable but wrong (a lam-alef swapped inside words), which no score
+// can detect: the user presses the control in the preview and gets the OCR text
+// back through the same shape extractFile returns, behind the review gate.
+async function extractWithOcr(file, { onStatus, signal } = {}) {
+  if (!file) throw new ExtractError('err.read');
+  if (file.size > MAX_BYTES) throw new ExtractError('err.tooLarge');
+  const ocr = await runOcr(file, null, onStatus, signal);
+  if (ocr && ocr.error) throw new ExtractError(ocr.error);
+  const text = cleanText((ocr && ocr.text) || '');
+  if (!text || text.replace(/\s/g, '').length < 60) throw new ExtractError('err.pdfScanned');
+  const blocks = blocksFromPlainText(text);
+  const sections = sectionize(blocks);
+  const unread = (ocr.pages || []).filter((pg) => pg.confidence != null && pg.confidence < 50).map((pg) => pg.page);
+  // the first line of an OCR'd page is the title, punctuation and all
+  const firstLine = text.split('\n').map((l) => l.trim()).find(Boolean) || '';
+  const title = firstLine && firstLine.length <= 90 ? firstLine.slice(0, 120) : guessTitle(text, blocks, file.name);
+  return {
+    title,
+    blocks,
+    text,
+    pages: ocr.numPages || (ocr.pages || []).length || 0,
+    kind: 'pdf',
+    sections,
+    source: file.name,
+    ocr: {
+      used: true,
+      empty: !!ocr.empty,
+      langs: ocr.langs,
+      unreadPages: unread,
+      pagesRead: (ocr.pages || []).length,
+      chars: text.length,
+      review: true
+    },
+    needsReview: true
+  };
+}
+
 function textFromPaste(raw) {
   const text = cleanText(raw);
   if (!text) throw new ExtractError('err.pasteEmpty');
@@ -3215,7 +3258,7 @@ const SAMPLE_TEXT = `العلامات الحيوية: قياسها وتفسير�
 
 
 
-return { lineCandidates, arScore, MAX_BYTES, ExtractError, textLooksBroken, extractFile, textFromPaste, guessTitle, SAMPLE_TEXT };
+return { lineCandidates, arScore, MAX_BYTES, ExtractError, textLooksBroken, extractFile, extractWithOcr, textFromPaste, guessTitle, SAMPLE_TEXT };
 })();
 
 /* ---- providers.js ---- */
@@ -7256,6 +7299,7 @@ const { blocksFromPlainText } = __a17mods['text'];
 const { sectionize } = __a17mods['text'];
 const { looksLikeHeading } = __a17mods['text'];
 const { extractFile } = __a17mods['extract'];
+const { extractWithOcr } = __a17mods['extract'];
 const { textFromPaste } = __a17mods['extract'];
 const { ExtractError } = __a17mods['extract'];
 const { SAMPLE_TEXT } = __a17mods['extract'];
@@ -7629,6 +7673,17 @@ function showExtracted() {
   $('resetBtn').hidden = false;
   $('titleInput').value = state.lecture.title || '';
   $('previewArea').value = state.lecture.text;
+  // Only a PDF can be read as page images; pasted text and DOCX have no pages to scan.
+  const ocrBtn = $('ocrBtn');
+  if (ocrBtn) {
+    const isPdf = state.lecture.kind === 'pdf';
+    ocrBtn.hidden = !isPdf;
+    $('ocrBtnLabel').textContent = state.lang === 'ar'
+      ? 'النص طالع بحروف مقلوبة؟ اقرأه صور'
+      : 'Text looks garbled? Read it as images';
+    const note = $('ocrNote');
+    if (note && !isPdf) note.hidden = true;
+  }
   updateMetaLine();
   updateModeNote();
   renderOptions();
@@ -7753,6 +7808,7 @@ async function handleFile(file) {
     return;
   }
   state.busy = true;
+  state.sourceFile = file;
   $('uploadStatus').textContent = t(state.lang, 'reading');
   try {
     const res = await extractFile(file, {
@@ -8764,6 +8820,33 @@ function wire() {
   dz.addEventListener('drop', (e) => {
     const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
     if (f) handleFile(f);
+  });
+  $('ocrBtn').addEventListener('click', async () => {
+    const file = state.sourceFile;
+    if (!file) return;
+    const btn = $('ocrBtn');
+    const note = $('ocrNote');
+    btn.disabled = true;
+    note.hidden = false;
+    note.textContent = state.lang === 'ar' ? 'جاري قراءة الصفحات صورًا…' : 'Reading the pages as images…';
+    try {
+      const res = await extractWithOcr(file, {
+        onStatus: (i, n) => { note.textContent = state.lang === 'ar' ? `قراءة الصفحة ${i} من ${n}…` : `Page ${i} of ${n}…`; }
+      });
+      state.lecture = res;
+      showExtracted();
+      const unread = res.ocr && res.ocr.unreadPages && res.ocr.unreadPages.length;
+      note.hidden = false;
+      note.textContent = state.lang === 'ar'
+        ? `قُرئ ${res.ocr.pagesRead} صفحة، ${res.ocr.chars} حرفًا` + (unread ? ` — ${unread} صفحة لم تُقرأ` : ' — راجع النص قبل المعالجة')
+        : `${res.ocr.pagesRead} pages read, ${res.ocr.chars} characters` + (unread ? ` — ${unread} page(s) could not be read` : ' — review the text before processing');
+    } catch (e) {
+      note.textContent = e.code === 'ocr.noEngine'
+        ? (state.lang === 'ar' ? 'محرك القراءة غير محفوظ على الجهاز — تحتاج اتصالًا واحدًا أول مرة.' : 'The reading engine is not cached on this device — one connection is needed the first time.')
+        : (state.lang === 'ar' ? 'تعذّرت قراءة الملف صورًا.' : 'The file could not be read as images.');
+    } finally {
+      btn.disabled = false;
+    }
   });
   $('fileInput').addEventListener('change', (e) => {
     const f = e.target.files && e.target.files[0];
