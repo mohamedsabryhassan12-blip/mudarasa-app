@@ -7,8 +7,8 @@
 <meta name="description" content="ارفع محاضرة أو كتابًا (PDF أو Word أو PowerPoint أو نصًا) واحصل على ملخص، مخطط، وأسئلة مذاكرة. كل شيء يجري داخل متصفحك.">
 <meta name="theme-color" content="#F6F2EA">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
 /* arabic */
 @font-face {
@@ -3105,6 +3105,7 @@ function buildMindmap(lang, state) {
     mapEl.innerHTML = '';
     view = new MindmapView(mapEl, viewTree, { dir: state.lang === 'ar' ? 'rtl' : 'ltr' });
     requestAnimationFrame(() => view && view.fit());
+    setTimeout(() => { if (view) view.fit(); }, 220);
     collapse.onclick = () => { view.collapseAll(); };
     expand.onclick = () => { view.expandAll(); };
   };
