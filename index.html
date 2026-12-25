@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F6F2EA">
 <!-- Content-Security-Policy: no inline script can run unless the build put it there and
      hashed it. connect-src is limited to the provider endpoints the app can call. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net 'sha256-ifZLt9k7wxvAlDCYtVUnOnVG3k5KsoXQ8dBOQMFBkSA='; style-src 'self' 'sha256-S7m0LOmr8l7//gHmLhg94oqzxDp5KR7AOB5JaDySEIo=' 'sha256-dB6rU8g5yPE8HlVfJmeO5SS8unCaJ669TSAdx2Dcgbk='; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com; worker-src 'self' blob: https://cdn.jsdelivr.net; child-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net 'sha256-hwJcg237+UPvgmQxNi9oh5xUBRFgJfN0gJ01/bxw8Ns='; style-src 'self' 'sha256-S7m0LOmr8l7//gHmLhg94oqzxDp5KR7AOB5JaDySEIo=' 'sha256-dB6rU8g5yPE8HlVfJmeO5SS8unCaJ669TSAdx2Dcgbk='; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com; worker-src 'self' blob: https://cdn.jsdelivr.net; child-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
@@ -8006,7 +8006,11 @@ function ensureCameraMount() {
 }
 
 function cameraControl() {
-  return document.getElementById('a17CameraBtn')
+  // #cameraBtn is the button the template ships. It has to be in this list by id: the first
+  // pass rewrites its data-i18n to camera.button, so the selector below no longer matches it
+  // and the next pass would create a second button beside it.
+  return document.getElementById('cameraBtn')
+    || document.getElementById('a17CameraBtn')
     || document.getElementById('cameraOpen')
     || document.querySelector('[data-i18n="camera.open"]');
 }
