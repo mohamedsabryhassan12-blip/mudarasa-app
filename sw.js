@@ -8,7 +8,7 @@
  * - Everything else is cache-first with a background revalidate.
  * - VERSION is stamped from the build contents, so every deploy gets a fresh cache.
  */
-const VERSION = 'd8bb616f2b21';
+const VERSION = '76dfb61de12c';
 const CACHE = 'a17-' + VERSION;
 const SHELL = ["./","manifest.webmanifest","boot.js","icon-192.png","icon-512.png","camera.js","local.js","ocr.js"];
 // Warmed after activation (best effort): the PDF export fonts. Never part of install,
