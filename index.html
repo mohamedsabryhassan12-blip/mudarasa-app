@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F6F2EA">
 <!-- Content-Security-Policy: no inline script can run unless the build put it there and
      hashed it. connect-src is limited to the provider endpoints the app can call. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net 'sha256-+4zCVlAzZfY3Qtt7Dy+jODNM0ZGVpH0CXKYU6sEtZqk='; style-src 'self' 'sha256-S7m0LOmr8l7//gHmLhg94oqzxDp5KR7AOB5JaDySEIo=' 'sha256-dB6rU8g5yPE8HlVfJmeO5SS8unCaJ669TSAdx2Dcgbk='; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com; worker-src 'self' blob: https://cdn.jsdelivr.net; child-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net 'sha256-kwOy2dN1WMQmtgSPUxRfq77OoaV6BAmhzSOoZpzfALg='; style-src 'self' 'sha256-S7m0LOmr8l7//gHmLhg94oqzxDp5KR7AOB5JaDySEIo=' 'sha256-dB6rU8g5yPE8HlVfJmeO5SS8unCaJ669TSAdx2Dcgbk='; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com; worker-src 'self' blob: https://cdn.jsdelivr.net; child-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
@@ -8831,14 +8831,14 @@ function wire() {
     note.textContent = state.lang === 'ar' ? 'جاري قراءة الصفحات صورًا…' : 'Reading the pages as images…';
     try {
       const res = await extractWithOcr(file, {
-        onStatus: (i, n) => { note.textContent = state.lang === 'ar' ? `قراءة الصفحة ${i} من ${n}…` : `Page ${i} of ${n}…`; }
+        onStatus: (i, n) => { note.textContent = state.lang === 'ar' ? `قراءة الصفحة ${fmtNum(i, state.lang)} من ${fmtNum(n, state.lang)}…` : `Page ${i} of ${n}…`; }
       });
       state.lecture = res;
       showExtracted();
       const unread = res.ocr && res.ocr.unreadPages && res.ocr.unreadPages.length;
       note.hidden = false;
       note.textContent = state.lang === 'ar'
-        ? `قُرئ ${res.ocr.pagesRead} صفحة، ${res.ocr.chars} حرفًا` + (unread ? ` — ${unread} صفحة لم تُقرأ` : ' — راجع النص قبل المعالجة')
+        ? `قُرئ ${fmtNum(res.ocr.pagesRead, state.lang)} صفحة، ${fmtNum(res.ocr.chars, state.lang)} حرفًا` + (unread ? ` — ${fmtNum(unread, state.lang)} صفحة لم تُقرأ` : ' — راجع النص قبل المعالجة')
         : `${res.ocr.pagesRead} pages read, ${res.ocr.chars} characters` + (unread ? ` — ${unread} page(s) could not be read` : ' — review the text before processing');
     } catch (e) {
       note.textContent = e.code === 'ocr.noEngine'
