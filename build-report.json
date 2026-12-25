@@ -1,12 +1,12 @@
 {
-  "built_at": "2026-12-25T10:15:45.256Z",
+  "built_at": "2026-12-25T10:18:54.567Z",
   "source": "/workspace/integ/app",
   "out": "/workspace/integ/dist-flat",
-  "version": "ac2866a8aa24",
-  "html_bytes": 400032,
-  "inline_script_bytes": 342573,
+  "version": "d8bb616f2b21",
+  "html_bytes": 400326,
+  "inline_script_bytes": 342867,
   "inline_style_bytes": 36448,
-  "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net 'sha256-ifZLt9k7wxvAlDCYtVUnOnVG3k5KsoXQ8dBOQMFBkSA='; style-src 'self' 'sha256-S7m0LOmr8l7//gHmLhg94oqzxDp5KR7AOB5JaDySEIo=' 'sha256-dB6rU8g5yPE8HlVfJmeO5SS8unCaJ669TSAdx2Dcgbk='; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com; worker-src 'self' blob: https://cdn.jsdelivr.net; child-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'",
+  "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net 'sha256-hwJcg237+UPvgmQxNi9oh5xUBRFgJfN0gJ01/bxw8Ns='; style-src 'self' 'sha256-S7m0LOmr8l7//gHmLhg94oqzxDp5KR7AOB5JaDySEIo=' 'sha256-dB6rU8g5yPE8HlVfJmeO5SS8unCaJ669TSAdx2Dcgbk='; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com; worker-src 'self' blob: https://cdn.jsdelivr.net; child-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'",
   "flat": true,
   "flat_names": [
     [
@@ -232,7 +232,7 @@
     },
     {
       "path": "index.html",
-      "bytes": 400032
+      "bytes": 400326
     },
     {
       "path": "local.js",
